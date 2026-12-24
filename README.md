@@ -3,6 +3,21 @@
 Native macOS (Apple Silicon) app version of the `imgcast` bash script:
 convert images between formats, one file or whole folder trees.
 
+## Install
+
+Requires an Apple Silicon Mac running macOS 14 or later.
+
+1. Download the DMG from the
+   [latest release](https://github.com/yasinuddowla/imgcast/releases/latest).
+2. Open it and drag ImgCast to Applications.
+3. Open ImgCast. The app is not notarized by Apple, so macOS blocks the first
+   launch. Go to System Settings > Privacy & Security and click "Open Anyway".
+
+To verify the download, put the `.sha256` file from the release beside the DMG
+and run `shasum -a 256 -c ImgCast-*.dmg.sha256` in that folder.
+
+WebP output also needs `brew install webp` (see Engine below).
+
 ## Features
 
 - Drag and drop files or folders (or drop onto the Dock icon / "Open With")
@@ -31,10 +46,11 @@ brew install webp
 Requires only the Xcode Command Line Tools (macOS 14+).
 
 ```bash
-scripts/build-app.sh            # -> build/ImgCast.app
+scripts/build-app.sh            # -> build/ImgCast.app, plus a DMG and its checksum
 scripts/build-app.sh --install  # also copies to /Applications
 ```
 
 For development: `swift run`.
 
-The app is ad-hoc signed, which is fine for running on your own Mac.
+The app is ad-hoc signed. A copy you build yourself opens without the
+Gatekeeper warning described above.
