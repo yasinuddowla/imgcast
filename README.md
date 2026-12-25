@@ -54,3 +54,7 @@ For development: `swift run`.
 
 The app is ad-hoc signed. A copy you build yourself opens without the
 Gatekeeper warning described above.
+
+## License
+
+[MIT](LICENSE)
